@@ -39,6 +39,17 @@ function App() {
       setErro('Erro ao salvar a tarefa.')
     }
   }
+    async function alternar(tarefa) {
+    await fetch(API, {
+      method: 'PUT',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        id: tarefa.id,
+        concluida: tarefa.concluida == 1 ? 0 : 1,
+      }),
+    })
+    carregar()
+  }
 
   return (
     <div style={{ maxWidth: 500, margin: '40px auto', fontFamily: 'sans-serif' }}>
@@ -58,8 +69,11 @@ function App() {
 
       <ul>
         {tarefas.map((t) => (
-          <li key={t.id}>{t.titulo}</li>
-        ))}
+          <li key={t.id}>
+          <input type="checkbox" checked={t.concluida == 1} onChange={() => alternar(t)} />
+          {t.titulo}
+      </li>
+     ))}
       </ul>
     </div>
   )
