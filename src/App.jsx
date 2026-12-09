@@ -51,6 +51,13 @@ function App() {
     carregar()
   }
 
+    async function excluir(tarefa) {
+    if (!window.confirm(`Excluir "${tarefa.titulo}"?`)) return
+
+    await fetch(`${API}?id=${tarefa.id}`, { method: 'DELETE' })
+    carregar()
+  }
+
   return (
     <div style={{ maxWidth: 500, margin: '40px auto', fontFamily: 'sans-serif' }}>
       <h1>Minhas tarefas</h1>
@@ -66,14 +73,14 @@ function App() {
       </form>
 
       {erro && <p style={{ color: 'red' }}>{erro}</p>}
-
       <ul>
         {tarefas.map((t) => (
           <li key={t.id}>
-          <input type="checkbox" checked={t.concluida == 1} onChange={() => alternar(t)} />
-          {t.titulo}
-      </li>
-     ))}
+            <input type="checkbox" checked={t.concluida == 1} onChange={() => alternar(t)} />
+            {t.titulo}
+            <button onClick={() => excluir(t)}>Excluir</button>
+          </li>
+        ))}
       </ul>
     </div>
   )
